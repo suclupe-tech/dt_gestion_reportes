@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================
+         BOTONES DE IMPRESIÓN PARA TRF/XXXXX
+
+         Estos botones trabajan directamente con dt.store.transfer.
+         No utilizan los movimientos técnicos de stock.
+         ============================================================ -->
+    <record id="view_store_transfer_print_dt_inherit" model="ir.ui.view">
+
+        <field name="name">dt.store.transfer.form.print.dt.inherit</field>
+
+        <!-- IMPORTANTE:
+             El nombre técnico del modelo debe ir sin saltos de línea
+             ni espacios adicionales. -->
+        <field name="model">dt.store.transfer</field>
+
+        <field name="inherit_id"
+               ref="pos_stock_restriccion_tienda.view_dt_store_transfer_form"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//header" position="inside">
+
+                <!-- REPORTE A4 -->
+                <button name="action_print_store_transfer_dt"
+                        string="Imprimir"
+                        type="object"
+                        class="btn-secondary"
+                        groups="stock.group_stock_user"
+                        invisible="state == 'draft'"/>
+
+                <!-- TICKET 80 MM -->
+                <button name="action_open_store_transfer_ticket_dt"
+                        string="Ticket"
+                        type="object"
+                        class="btn-secondary"
+                        groups="stock.group_stock_user"
+                        invisible="state == 'draft'"/>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>

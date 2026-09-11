@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================
+         PLANTILLA A4 - TRF/XXXXX
+
+         Utiliza la cantidad final registrada en qty_sent.
+         Por lo tanto, una corrección 2 -> 1 se imprime como 1.
+         Los movimientos técnicos de tránsito NO aparecen.
+         ============================================================ -->
+    <template id="report_store_transfer_template">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="doc">
+
+                <t t-call="dt_gestion_reportes.external_layout_dt">
+
+                    <div class="page">
+
+                        <t t-set="total_prendas" t-value="0"/>
+                        <t t-set="contador" t-value="0"/>
+
+                        <!-- ==================================================
+                             TÍTULO
+                             ================================================== -->
+                        <h2 style="
+                            text-align:center;
+                            margin-top:4px;
+                            margin-bottom:10px;
+                            font-size:24px;
+                            font-weight:400;
+                            letter-spacing:2px;">
+                            ENVÍO DE MERCADERÍA
+                        </h2>
+
+                        <!-- ==================================================
+                             DATOS GENERALES
+                             ================================================== -->
+                        <div style="
+                            font-size:12px;
+                            margin-bottom:12px;
+                            line-height:19px;
+                            border:none;
+                            width:100%;">
+
+                            <div style="width:100%;border:none;">
+
+                                <div style="
+                                    display:inline-block;
+                                    width:49%;
+                                    border:none;
+                                    vertical-align:top;">
+
+                                    <strong style="display:inline-block;width:125px;">
+                                        Traslado interno:
+                                    </strong>
+
+                                    <span t-esc="doc.name"/>
+                                </div>
+
+                                <div style="
+                                    display:inline-block;
+                                    width:49%;
+                                    border:none;
+                                    vertical-align:top;">
+
+                                    <strong style="display:inline-block;width:120px;">
+                                        Fecha de envío:
+                                    </strong>
+
+                                    <!-- Preferimos la fecha real de envío.
+                                         Si aún no existe, usamos la programada. -->
+                                    <t t-if="doc.sent_date">
+                                        <span t-field="doc.sent_date"
+                                              t-options="{'widget': 'datetime'}"/>
+                                    </t>
+
+                                    <t t-elif="doc.scheduled_date">
+                                        <span t-field="doc.scheduled_date"
+                                              t-options="{'widget': 'datetime'}"/>
+                                    </t>
+
+                                    <t t-else="">-</t>
+
+                                </div>
+
+                            </div>
+
+                            <div style="width:100%;border:none;">
+
+                                <div style="
+                                    display:inline-block;
+                                    width:49%;
+                                    border:none;
+                                    vertical-align:top;">
+
+                                    <strong style="display:inline-block;width:125px;">
+                                        Responsable:
+                                    </strong>
+
+                                    <t t-if="doc.sent_by_id">
+                                        <span t-esc="doc.sent_by_id.name"/>
+                                    </t>
+
+                                    <t t-else="">-</t>
+
+                                </div>
+
+                                <div style="
+                                    display:inline-block;
+                                    width:49%;
+                                    border:none;
+                                    vertical-align:top;">
+
+                                    <strong style="display:inline-block;width:120px;">
+                                        Referencia:
+                                    </strong>
+
+                                    <t t-if="doc.origin_reference">
+                                        <span t-esc="doc.origin_reference"/>
+                                    </t>
+
+                                    <t t-else="">-</t>
+
+                                </div>
+
+                            </div>
+
+                            <div style="width:100%;border:none;">
+
+                                <div style="
+                                    display:inline-block;
+                                    width:49%;
+                                    border:none;
+                                    vertical-align:top;">
+
+                                    <strong style="display:inline-block;width:125px;">
+                                        Origen:
+                                    </strong>
+
+                                    <t t-if="doc.source_location_id">
+                                        <span t-esc="doc.source_location_id.display_name"/>
+                                    </t>
+
+                                    <t t-else="">-</t>
+
+                                </div>
+
+                                <div style="
+                                    display:inline-block;
+                                    width:49%;
+                                    border:none;
+                                    vertical-align:top;">
+
+                                    <strong style="display:inline-block;width:120px;">
+                                        Destino:
+                                    </strong>
+
+                                    <t t-if="doc.destination_location_id">
+                                        <span t-esc="doc.destination_location_id.display_name"/>
+                                    </t>
+
+                                    <t t-else="">-</t>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ==================================================
+                             PRODUCTOS
+                             ================================================== -->
+                        <table class="table table-sm">
+
+                            <thead>
+                                <tr style="background:#123b63;">
+
+                                    <th style="
+                                        color:white;
+                                        text-align:center;
+                                        width:7%;">
+                                        #
+                                    </th>
+
+                                    <th style="color:white;">
+                                        Producto / Descripción
+                                    </th>
+
+                                    <th style="
+                                        color:white;
+                                        text-align:right;
+                                        width:22%;">
+                                        Cantidad enviada
+                                    </th>
+
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <t t-foreach="doc.line_ids" t-as="line">
+
+                                    <!-- Cantidad FINAL de la transferencia -->
+                                    <t t-set="cantidad"
+                                       t-value="line.qty_sent"/>
+
+                                    <t t-if="cantidad">
+
+                                        <t t-set="contador"
+                                           t-value="contador + 1"/>
+
+                                        <t t-set="total_prendas"
+                                           t-value="total_prendas + cantidad"/>
+
+                                        <tr>
+
+                                            <td style="text-align:center;">
+                                                <span t-esc="contador"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.product_id.display_name"/>
+                                            </td>
+
+                                            <td style="text-align:right;">
+
+                                                <span t-esc="'%.2f' % cantidad"/>
+
+                                                <t t-if="line.uom_id">
+                                                    <span t-esc="' ' + line.uom_id.name"/>
+                                                </t>
+
+                                            </td>
+
+                                        </tr>
+
+                                    </t>
+
+                                </t>
+
+                            </tbody>
+
+                            <tfoot>
+
+                                <tr style="border-top:1px solid #333;">
+
+                                    <td colspan="2">
+                                        <strong>
+                                            TOTAL PRENDAS ENVIADAS
+                                        </strong>
+                                    </td>
+
+                                    <td style="text-align:right;">
+                                        <strong>
+                                            <span t-esc="'%.2f' % total_prendas"/>
+                                            unidades
+                                        </strong>
+                                    </td>
+
+                                </tr>
+
+                            </tfoot>
+
+                        </table>
+
+                        <!-- ==================================================
+                             FIRMAS
+                             ================================================== -->
+                        <div style="
+                            width:100%;
+                            margin-top:65px;
+                            font-size:11px;">
+
+                            <div style="
+                                display:inline-block;
+                                width:45%;
+                                text-align:center;
+                                vertical-align:top;">
+
+                                <div style="
+                                    border-top:1px solid #111;
+                                    width:80%;
+                                    margin:0 auto;
+                                    padding-top:6px;
+                                    font-weight:bold;">
+                                    ENTREGADO POR
+                                </div>
+
+                            </div>
+
+                            <div style="display:inline-block;width:9%;"></div>
+
+                            <div style="
+                                display:inline-block;
+                                width:45%;
+                                text-align:center;
+                                vertical-align:top;">
+
+                                <div style="
+                                    border-top:1px solid #111;
+                                    width:80%;
+                                    margin:0 auto;
+                                    padding-top:6px;
+                                    font-weight:bold;">
+                                    RECIBIDO POR
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </t>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>

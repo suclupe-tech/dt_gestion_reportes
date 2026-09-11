@@ -4,7 +4,15 @@
     "category": "Inventory",
     "summary": "Reportes dinámicos Detalles Textiles",
     "author": "Detalles Textiles",
-    "depends": ["stock", "product", "sale", "point_of_sale", "pos_sunat_direct", "web"],
+    "depends": [
+        "stock",
+        "product",
+        "sale",
+        "point_of_sale",
+        "pos_sunat_direct",
+        "web",
+        "pos_stock_restriccion_tienda",
+    ],
     "data": [
         "views/stock_quant_filters.xml",
         "views/product_stock_filters.xml",
@@ -13,6 +21,7 @@
         "views/pos_commercial_report_views.xml",
         "views/pos_order_filters.xml",
         "views/stock_picking_print_button.xml",
+        "views/store_transfer_print_button.xml",
         "views/pos_order_list_inherit.xml",
         "views/dashboard_tiendas_views.xml",
         "report/external_layout_dt.xml",
@@ -26,6 +35,11 @@
         "report/internal_transfer_report.xml",
         "report/internal_transfer_template.xml",
         "report/internal_transfer_ticket_html.xml",
+        # Ticket 80 mm del nuevo flujo TRF/xxxxx
+        "report/store_transfer_ticket_html.xml",
+        # Reporte del nuevo flujo TRF/xxxxx
+        "report/store_transfer_template.xml",
+        "report/store_transfer_report.xml",
         "report/stock_analysis_report.xml",
         "report/stock_analysis_template.xml",
         "report/pos_commercial_template.xml",

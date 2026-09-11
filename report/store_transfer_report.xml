@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================
+         REPORTE A4 DEL NUEVO FLUJO TRF/XXXXX
+
+         Trabaja directamente con dt.store.transfer.
+         No utiliza los movimientos técnicos de stock.
+         ============================================================ -->
+    <record id="action_store_transfer_report" model="ir.actions.report">
+
+        <field name="name">Envío de Mercadería</field>
+
+        <!-- Modelo del documento operativo -->
+        <field name="model">dt.store.transfer</field>
+
+        <field name="report_type">qweb-pdf</field>
+
+        <!-- IMPORTANTE:
+             Estos nombres técnicos deben ir en una sola línea
+             para evitar espacios o saltos dentro del XML ID. -->
+        <field name="report_name">dt_gestion_reportes.report_store_transfer_template</field>
+        <field name="report_file">dt_gestion_reportes.report_store_transfer_template</field>
+
+        <field name="binding_model_id"
+               ref="pos_stock_restriccion_tienda.model_dt_store_transfer"/>
+
+        <field name="binding_type">report</field>
+        <field name="binding_view_types">form</field>
+
+        <!-- Reutilizamos el mismo formato A4 existente -->
+        <field name="paperformat_id"
+               ref="dt_gestion_reportes.paperformat_stock_dt"/>
+
+        <field name="print_report_name">'Envio de Mercaderia - %s' % (object.name)</field>
+
+    </record>
+
+</odoo>
