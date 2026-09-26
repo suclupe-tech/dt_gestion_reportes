@@ -38,6 +38,25 @@ class PosConfig(models.Model):
         fin_utc = fin_local.astimezone(pytz.UTC).replace(tzinfo=None)
 
         # =========================
+        # NOMBRE PARA IMPRESIÓN
+        #
+        # Si es la variante técnica SIN CLASIFICAR,
+        # mostramos únicamente el nombre del modelo.
+        # Las variantes reales conservan su nombre normal.
+        # =========================
+        def obtener_descripcion_producto(producto):
+            if not producto:
+                return ""
+
+            if (
+                "is_unclassified_variant" in producto._fields
+                and producto.is_unclassified_variant
+            ):
+                return producto.product_tmpl_id.display_name
+
+            return producto.display_name
+
+        # =========================
         # FUNCIÓN PARA AGRUPAR
         # PRODUCTO + CANTIDAD
         # =========================
@@ -50,7 +69,7 @@ class PosConfig(models.Model):
             if producto_id not in acumulador:
                 acumulador[producto_id] = {
                     "product_id": producto_id,
-                    "descripcion": producto.display_name,
+                    "descripcion": obtener_descripcion_producto(producto),
                     "cantidad": 0.0,
                 }
 
@@ -94,7 +113,7 @@ class PosConfig(models.Model):
             if producto_id not in acumulador:
                 acumulador[producto_id] = {
                     "product_id": producto_id,
-                    "descripcion": producto.display_name,
+                    "descripcion": obtener_descripcion_producto(producto),
                     "cantidad": 0.0,
                 }
 
@@ -190,7 +209,7 @@ class PosConfig(models.Model):
                 if producto_id not in ventas_agrupadas:
                     ventas_agrupadas[producto_id] = {
                         "product_id": producto_id,
-                        "descripcion": producto.display_name,
+                        "descripcion": obtener_descripcion_producto(producto),
                         "cantidad": 0.0,
                     }
 

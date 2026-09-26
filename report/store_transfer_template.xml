@@ -221,7 +221,12 @@
                                             </td>
 
                                             <td>
-                                                <span t-esc="line.product_id.display_name"/>
+                                                <t t-if="line.product_id.is_unclassified_variant">
+                                                    <span t-esc="line.product_id.product_tmpl_id.display_name"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-esc="line.product_id.display_name"/>
+                                                </t>
                                             </td>
 
                                             <td style="text-align:right;">
