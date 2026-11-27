@@ -64,7 +64,7 @@
                         </thead>
                         <tbody>
                             <tr t-foreach="docs" t-as="l">
-                                <td><span t-esc="l.dt_order_date.strftime('%d/%m/%Y') if l.dt_order_date else ''"/></td>
+                                <td><span t-esc="context_timestamp(l.dt_order_date).strftime('%d/%m/%Y') if l.dt_order_date else ''"/></td>
                                 <td><span t-esc="l.dt_config_id.name or ''"/></td>
                                 <td><span t-esc="l.product_id.display_name"/></td>
                                 <td><span t-esc="l.dt_product_template_id.name or ''"/></td>

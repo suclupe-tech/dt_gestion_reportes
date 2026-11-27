@@ -49,7 +49,7 @@
                                     <span t-esc="m.quantity"/>
                                 </td>
                                 <td>
-                                    <span t-esc="m.date.strftime('%d/%m/%Y') if m.date else ''"/>
+                                    <span t-esc="context_timestamp(m.date).strftime('%d/%m/%Y') if m.date else ''"/>
                                 </td>
                             </tr>
                         </tbody>

@@ -92,7 +92,11 @@ class PosOrderExcelController(http.Controller):
         )
 
         sheet.write("A2", "Generado:", text_format)
-        sheet.write("B2", datetime.now().strftime("%d/%m/%Y %H:%M"), text_format)
+        # Hora de Perú del usuario (datetime.now() sería UTC en la nube).
+        generado = fields.Datetime.context_timestamp(
+            request.env.user, fields.Datetime.now()
+        )
+        sheet.write("B2", generado.strftime("%d/%m/%Y %H:%M"), text_format)
 
         headers = [
             "Fecha",
