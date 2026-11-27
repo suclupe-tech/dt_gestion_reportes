@@ -8,6 +8,7 @@
 
     <menuitem id="menu_dashboard_tiendas_root"
                 name="Dashboard Tiendas"
+                groups="dt_gestion_reportes.group_dashboard_gerencia"
                 sequence="10"/>
 
     <menuitem id="menu_dashboard_tiendas"

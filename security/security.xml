@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!--
+        Acceso al Dashboard Tiendas (ventas, stock, productos y caja de
+        todas las tiendas). Asignar a: administrador, encargado de tienda,
+        gerente y asistente contable. Los usuarios de tienda NO.
+    -->
+    <record id="group_dashboard_gerencia" model="res.groups">
+        <field name="name">Dashboard: Gerencia</field>
+        <field name="comment">Puede ver el Dashboard Tiendas con la información de todas las tiendas.</field>
+    </record>
+
+    <!-- Los administradores de Odoo lo reciben automáticamente. -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('dt_gestion_reportes.group_dashboard_gerencia'))]"/>
+    </record>
+
+</odoo>
