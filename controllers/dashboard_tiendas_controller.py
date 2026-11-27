@@ -1,4 +1,5 @@
 from odoo import http, fields
+from odoo.exceptions import AccessError
 from odoo.http import request
 from datetime import datetime, time
 import pytz
@@ -6,8 +7,21 @@ import pytz
 
 class DashboardTiendasController(http.Controller):
 
+    # Los datos se leen con sudo() (todas las tiendas), así que el acceso
+    # se valida aquí: ocultar el menú no basta, porque cualquier usuario
+    # con sesión podría llamar a estas rutas directamente.
+    def _check_dashboard_access(self):
+        if not request.env.user.has_group(
+            "dt_gestion_reportes.group_dashboard_gerencia"
+        ):
+            raise AccessError(
+                "No tiene permiso para ver el Dashboard Tiendas. "
+                "Solicite el grupo 'Dashboard: Gerencia' al administrador."
+            )
+
     @http.route("/dt_gestion_reportes/dashboard_tiendas/data", type="json", auth="user")
     def get_dashboard_data(self, date_from=None, date_to=None, pos_config_id=None):
+        self._check_dashboard_access()
         PosOrder = request.env["pos.order"].sudo()
         PosConfig = request.env["pos.config"].sudo()
 
@@ -384,6 +398,7 @@ class DashboardTiendasController(http.Controller):
 
     @http.route("/dt_gestion_reportes/dashboard_stock/data", type="json", auth="user")
     def get_dashboard_stock_data(self, warehouse_id=None):
+        self._check_dashboard_access()
         StockQuant = request.env["stock.quant"].sudo()
         StockWarehouse = request.env["stock.warehouse"].sudo()
         ProductProduct = request.env["product.product"].sudo()
@@ -550,6 +565,7 @@ class DashboardTiendasController(http.Controller):
     def get_dashboard_productos_data(
         self, date_from=None, date_to=None, pos_config_id=None
     ):
+        self._check_dashboard_access()
         PosOrder = request.env["pos.order"].sudo()
         StockQuant = request.env["stock.quant"].sudo()
         StockWarehouse = request.env["stock.warehouse"].sudo()
@@ -705,6 +721,7 @@ class DashboardTiendasController(http.Controller):
 
     @http.route("/dt_gestion_reportes/dashboard_caja/data", type="json", auth="user")
     def get_dashboard_caja_data(self, date_from=None, date_to=None, pos_config_id=None):
+        self._check_dashboard_access()
         PosOrder = request.env["pos.order"].sudo()
         PosPayment = request.env["pos.payment"].sudo()
         PosConfig = request.env["pos.config"].sudo()

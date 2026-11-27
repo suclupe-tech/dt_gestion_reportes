@@ -1,6 +1,6 @@
 {
     "name": "Gestión de Reportes",
-    "version": "1.0",
+    "version": "1.1",
     "category": "Inventory",
     "summary": "Reportes dinámicos Detalles Textiles",
     "author": "Detalles Textiles",
@@ -14,6 +14,7 @@
         "pos_stock_restriccion_tienda",
     ],
     "data": [
+        "security/security.xml",
         "views/stock_quant_filters.xml",
         "views/product_stock_filters.xml",
         "views/stock_move_filters.xml",
