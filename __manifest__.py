@@ -1,6 +1,6 @@
 {
     "name": "Gestión de Reportes",
-    "version": "1.1",
+    "version": "1.2",
     "category": "Inventory",
     "summary": "Reportes dinámicos Detalles Textiles",
     "author": "Detalles Textiles",
@@ -15,6 +15,7 @@
     ],
     "data": [
         "security/security.xml",
+        "security/ir.model.access.csv",
         "views/stock_quant_filters.xml",
         "views/product_stock_filters.xml",
         "views/stock_move_filters.xml",

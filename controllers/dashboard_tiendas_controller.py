@@ -19,7 +19,7 @@ class DashboardTiendasController(http.Controller):
                 "Solicite el grupo 'Dashboard: Gerencia' al administrador."
             )
 
-    @http.route("/dt_gestion_reportes/dashboard_tiendas/data", type="json", auth="user")
+    @http.route("/dt_gestion_reportes/dashboard_tiendas/data", type="jsonrpc", auth="user")
     def get_dashboard_data(self, date_from=None, date_to=None, pos_config_id=None):
         self._check_dashboard_access()
         PosOrder = request.env["pos.order"].sudo()
@@ -396,7 +396,7 @@ class DashboardTiendasController(http.Controller):
             "anulaciones_devoluciones": anulaciones_devoluciones,
         }
 
-    @http.route("/dt_gestion_reportes/dashboard_stock/data", type="json", auth="user")
+    @http.route("/dt_gestion_reportes/dashboard_stock/data", type="jsonrpc", auth="user")
     def get_dashboard_stock_data(self, warehouse_id=None):
         self._check_dashboard_access()
         StockQuant = request.env["stock.quant"].sudo()
@@ -560,7 +560,7 @@ class DashboardTiendasController(http.Controller):
         }
 
     @http.route(
-        "/dt_gestion_reportes/dashboard_productos/data", type="json", auth="user"
+        "/dt_gestion_reportes/dashboard_productos/data", type="jsonrpc", auth="user"
     )
     def get_dashboard_productos_data(
         self, date_from=None, date_to=None, pos_config_id=None
@@ -719,7 +719,7 @@ class DashboardTiendasController(http.Controller):
             "pos_config_id": int(pos_config_id) if pos_config_id else False,
         }
 
-    @http.route("/dt_gestion_reportes/dashboard_caja/data", type="json", auth="user")
+    @http.route("/dt_gestion_reportes/dashboard_caja/data", type="jsonrpc", auth="user")
     def get_dashboard_caja_data(self, date_from=None, date_to=None, pos_config_id=None):
         self._check_dashboard_access()
         PosOrder = request.env["pos.order"].sudo()
